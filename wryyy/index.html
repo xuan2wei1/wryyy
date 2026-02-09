@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>魏若瑜的网站</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script type="text/javascript" charset="UTF-8" src="wry.js"></script>
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.8.0.min.js"></script>
+<script>document.addEventListener('visibilitychange', function () {  
+    if (document.visibilityState == 'hidden') {  
+        normal_title = document.title;  
+        document.title = '又双叒叕出BUG了，快来看我！';  
+    } else document.title = normal_title;  
+});</script>
+</head>
+<body onload="实时()">
+<div>
+<center><h2>index 写啥好捏……</h2></center>
+<p><div id="中华龙历日期"></div><div id="西元日期及时间"></div><div id="句子">若瑜曰：<br>「以心为鉴 亦可以见光华。」<br>加油吧！大朙的少年们！</div></p>
+
+<p>现在有这些东西：<br>
+<a href="main.html">个人主页</a><br>
+<a href="poem.html">魏若瑜的诗词集</a><br>
+<a href="lounge.html">lounge建议书</a></p>
+
+<p>tools：<br>
+<a href="tools/gohc.html">hc系列进入器</a><br>
+<a href="tools/goweb.html">网页跳转器（没个卵用）</a><br>
+<a href="tools/longli.html">龙历日期（仅显示当前）</a><br>
+<a href="tools/longlicha.html">龙历日期查询转换器</a><br>
+<a href="tools/mingmap.html">大朙详细行政区划图（附历代链接）</a></p>
+
+<p>erorr：<br>
+<a href="erorr/403.html">403 forbidden</a><br>
+<a href="erorr/404.html">404 not found</a></p>
+<p>吓死我了，差点寄了……<br>wry2022.8.15-16</p>
+<p>域名：<br>
+xw.osere.cn（原来的，有墙，已弃用）<br>
+<a href="http://xw.hhua.shop" target="_blank">xw.hhua.shop</a>（新的，可以直接访问，补充：主机寄了之后绑到replit了）<br>
+<a href="http://wry.hhua.shop" target="_blank">wry.hhua.shop</a>（另一新的，也可直接访问，但是更新同步可能比较慢）<br>
+<a href="https://wryyy.wryxuanwei.repl.co" target="_blank">wryyy.wryxuanwei.repl.co</a>（replit）<br>
+<a href="http://xuan2weeeeeei1.github.io/wryyyy" target="_blank">xuan2weeeeeei1.github.io/wryyyy</a>（github pages）<br></p>
+<p>感谢星弈的大恩大德！(doge)</p>
+</div>
+</body>
+<script type="text/javascript">
+/*鼠标点击出现文字*/
+$(document).ready(function(){
+    var a_index = 0;
+    $("body").click(function(e){
+        var a = new Array("收兵沙场", "紫薇点将", "礼器六尚", "天地四方", "温敛锋芒", "谦心殿响", "龙飞凤翔" ,"君恩浩荡","洪声褒扬", "应曲神邦", "灵鸣象上", "引礼太常", "天命吾皇", "圣寿永昌", "真宝归向", "玉振帝乡", "==心怀天下==", "==忠于大朙==", "==守卫本夏==" ,"别点啦~到头了……");
+        var $i = $("<span/>").text(a[a_index]);
+        a_index = (a_index + 1) % a.length;
+        var x = e.pageX,y = e.pageY;
+        $i.css({
+            "z-index": 99999,
+            "top": y - 20,
+            "left": x,
+            "position": "absolute",
+            "font-weight": "bold",
+            "color": "#ff6666"
+        });
+        $("body").append($i);
+        $i.animate({"top": y-180,"opacity": 0},1500,function() {
+            $i.remove();
+        });
+    });
+});
+</script>
+</html>
